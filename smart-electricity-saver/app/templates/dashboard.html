@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Electricity Saver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <main class="shell">
+    <header><div><p class="eyebrow">HOME ENERGY</p><h1>Smart Electricity Saver</h1><p class="muted">See what is using power and make smarter choices.</p></div><span class="live"><i></i> System overview</span></header>
+    <section class="metrics" aria-label="Energy summary">
+      <article class="card metric"><span>Current demand</span><strong id="total-power">—</strong><small>Across connected appliances</small></article>
+      <article class="card metric"><span>Energy today</span><strong id="today-kwh">—</strong><small>Daily consumption</small></article>
+      <article class="card metric"><span>This month</span><strong id="monthly-kwh">—</strong><small>Monthly consumption</small></article>
+    </section>
+    <section class="content-grid">
+      <article class="card"><div class="section-head"><div><p class="eyebrow">CONNECTED DEVICES</p><h2>Appliances</h2></div><span id="device-count" class="count"></span></div><div id="appliances" class="appliances" aria-live="polite"></div></article>
+      <aside class="card suggestion"><div class="bulb">✦</div><p class="eyebrow">ENERGY TIP</p><h2>A small change adds up</h2><p>Check appliances that stay on when nobody is using them. Standby devices can add to your daily consumption.</p><span class="tip-tag">Suggestion</span></aside>
+    </section>
+    <footer>Starter dashboard · Connect an ESP32 to see live readings</footer>
+  </main>
+</body>
+</html>
